@@ -52,7 +52,7 @@ $(curl $CURL_ARGS "$JF_ADDR/Items?parentId=$LIBRARY_ID&includeItemTypes=Audio&li
   else
   set prev_ids $prev_ids $(echo $i | jq -r .Id)
   echo "downloading $(echo $i | jq -r .Name)"
-  set TARGET_FILE $(echo "$(echo $i | jq -r .AlbumArtist | string replace '/' '_' )/$(echo $i | jq -r .Album | string replace '/' '_' )/$(echo $i | jq -r .Name | string replace '/' '_' ).mp3" | uconv -i -x ASCII | tr '\\:*?<>|"' '_')
+  set TARGET_FILE $(echo "$(echo $i | jq -r .AlbumArtist | string replace '/' '_' )/$(echo $i | jq -r .Album | string replace '/' '_' )/$(echo $i | jq -r .Name | string replace '/' '_' ).mp3" | uconv -i -x 'Any-Latin; ASCII' | tr '\\:*?<>|"' '_')
   set TARGET_FILE_FULL_PATH "$TARGET_DIR/$TARGET_FILE"
   mkdir -p "$(dirname "$TARGET_FILE_FULL_PATH")"
   curl $CURL_ARGS "$JF_ADDR/Audio/$(echo $i | jq -r .Id)/stream?container=mp3&audioCodec=mp3&audioBitrate=$BITRATE" -o "$TARGET_FILE_FULL_PATH"
